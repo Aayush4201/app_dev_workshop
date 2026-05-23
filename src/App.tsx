@@ -1,37 +1,17 @@
-import { Assets as NavigationAssets } from '@react-navigation/elements';
-import { DarkTheme, DefaultTheme } from '@react-navigation/native';
-import { Asset } from 'expo-asset';
-import { createURL } from 'expo-linking';
-import * as SplashScreen from 'expo-splash-screen';
-import * as React from 'react';
-import { useColorScheme } from 'react-native';
-import { Navigation } from './navigation';
+import { View, Text } from 'react-native'
+import React from 'react'
+import { SafeAreaProvider } from 'react-native-safe-area-context'
+import StartNavigation from './navigation/StartNavigation'
+import { NavigationContainer } from '@react-navigation/native'
 
-Asset.loadAsync([
-  ...NavigationAssets,
-  require('./assets/newspaper.png'),
-  require('./assets/bell.png'),
-]);
-
-SplashScreen.preventAutoHideAsync();
-
-const prefix = createURL('/');
-
-export function App() {
-  const colorScheme = useColorScheme();
-
-  const theme = colorScheme === 'dark' ? DarkTheme : DefaultTheme
-
+const App = () => {
   return (
-    <Navigation
-      theme={theme}
-      linking={{
-        enabled: 'auto',
-        prefixes: [prefix],
-      }}
-      onReady={() => {
-        SplashScreen.hideAsync();
-      }}
-    />
-  );
+    <NavigationContainer>
+      <SafeAreaProvider>
+        <StartNavigation />
+      </SafeAreaProvider>
+    </NavigationContainer>
+  )
 }
+
+export default App
